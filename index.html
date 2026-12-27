@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>3D 模型索引</title>
+<style>
+:root{
+  /* 版面：單欄 1080px。上面是摘要、常用連結和篩選；下面兩大區（說明書、橫式長片），
+     每一項一列：縮圖｜內容和按鈕。已公開的項目有圖，其他用斜紋底。
+     顏色沿用說明書網頁的深灰和橘色。 */
+  --paper:#eef1f3;
+  --card:#ffffff;
+  --ink:#1d2226;
+  --muted:#5a6670;
+  --line:#d3d9de;
+  --accent:#f0711c;
+  --accent-text:#b4500d;
+  --ok:#1b7a4b;   --ok-bg:#e2f3ea;
+  --wait:#8a5a00; --wait-bg:#fbefd2;
+  --off:#55616b;  --off-bg:#e4e8eb;
+  --display:"Bahnschrift","DIN Alternate","Segoe UI",sans-serif;
+  --body:"Segoe UI","Microsoft JhengHei UI","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15191c;
+    --card:#1d2226;
+    --ink:#e9edf0;
+    --muted:#9ba7b0;
+    --line:#343c43;
+    --accent:#ff8b3e;
+    --accent-text:#ffa262;
+    --ok:#6fd3a0;   --ok-bg:#173527;
+    --wait:#f0c060; --wait-bg:#3a2e12;
+    --off:#aab4bc;  --off-bg:#2b3238;
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body)}
+a{color:var(--accent-text)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.wrap{max-width:1080px;margin:0 auto;padding:36px 24px 72px;display:flex;flex-direction:column;gap:44px}
+
+/* 頁首 */
+.top{display:flex;flex-direction:column;gap:18px}
+h1{margin:0;font:700 34px/1.15 var(--body);text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:42em}
+.summary{margin:0;font:600 15px/1.5 var(--body);font-variant-numeric:tabular-nums}
+.summary span + span::before{content:"·";margin:0 .6em;color:var(--muted);font-weight:400}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.filter{display:flex;align-items:center;gap:8px;flex:1 1 280px;max-width:380px}
+.filter label{font-size:14px;color:var(--muted);white-space:nowrap}
+.filter input{flex:1;min-width:0;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.hint{margin:0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--card);font-size:14.5px;color:var(--muted)}
+.hint b{color:var(--ink);font-weight:600}
+
+/* 區塊 */
+section{display:flex;flex-direction:column;gap:14px}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+h2{margin:0;font:700 22px/1.3 var(--body)}
+.sechead small{font-size:14px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:14px}
+.empty{margin:0;color:var(--muted);font-size:15px}
+
+/* 一個項目 */
+.item{display:grid;grid-template-columns:224px minmax(0,1fr);gap:20px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.thumb{width:224px;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:var(--off-bg)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb.blank{background:repeating-linear-gradient(135deg,var(--off-bg) 0 10px,transparent 10px 20px);border:1px dashed var(--line)}
+.body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+h3{margin:0;font:700 19px/1.35 var(--body);text-wrap:balance}
+.en{font:500 14.5px/1.4 var(--display);color:var(--muted);letter-spacing:.01em}
+.facts{margin:0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:14.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.facts span + span::before{content:"｜";margin:0 .35em;color:var(--line)}
+.dur{font:600 15px/1 var(--display);color:var(--ink);letter-spacing:.03em}
+
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font:600 13px/1.6 var(--body);white-space:nowrap}
+.pill.ok{color:var(--ok);background:var(--ok-bg)}
+.pill.wait{color:var(--wait);background:var(--wait-bg)}
+.pill.off{color:var(--off);background:var(--off-bg)}
+
+.latest{display:flex;flex-direction:column;gap:8px}
+.vline{margin:0;font-size:15px}
+.vline .tag{display:inline-block;margin-right:8px;padding:1px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent-text);font:600 12.5px/1.6 var(--body)}
+.vline time{margin-left:8px;color:var(--muted);font:500 14px/1 var(--display);letter-spacing:.02em}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);font:600 14.5px/1.2 var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1d2226}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.btn.quiet{min-height:30px;padding:3px 10px;border-color:var(--line);color:var(--muted);font-weight:500;font-size:13.5px}
+.btn.quiet:hover{background:var(--off-bg);color:var(--ink)}
+
+.pathrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.pathrow .note{font-size:14px;color:var(--muted)}
+code{font:13px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font:600 14.5px/1.6 var(--body);color:var(--ink)}
+.subs{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.sub{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:2px 16px;padding:8px 0;border-top:1px dashed var(--line)}
+.sub:first-child{border-top:0}
+.sub .name{font:600 14.5px/1.5 var(--body)}
+.sub .why{font-size:14px;color:var(--muted)}
+.sub .pathrow{grid-column:1/-1}
+
+/* 沒有縮圖的精簡列 */
+.plain{grid-template-columns:minmax(0,1fr);padding:14px 18px}
+.plain details{border-top:0;padding-top:0}
+
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+footer p{margin:0 0 4px}
+
+[hidden]{display:none !important}
+
+@media (max-width:640px){
+  .wrap{padding:24px 16px 56px;gap:36px}
+  h1{font-size:28px}
+  .item{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+  .thumb{width:100%}
+  .sub{grid-template-columns:minmax(0,1fr)}
+  .filter{max-width:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:background-color .12s,color .12s}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>3D 模型索引</h1>
+    <p class="lede">做過的互動 3D 組裝說明書和橫式長片，都從這一頁找。直式 Shorts 不收在這裡。</p>
+    <p class="summary" id="summary"></p>
+    <div class="bar">
+      <nav class="quick" id="quick" aria-label="常用連結"></nav>
+      <div class="filter">
+        <label for="q">篩選</label>
+        <input id="q" type="search" placeholder="例如：雪曼、v7、aircraft、youtube" autocomplete="off">
+      </div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </header>
+
+  <section aria-labelledby="h-manuals">
+    <div class="sechead"><h2 id="h-manuals">互動 3D 說明書</h2><small id="c-manuals"></small></div>
+    <div class="list" id="manuals"></div>
+  </section>
+
+  <section aria-labelledby="h-videos">
+    <div class="sechead"><h2 id="h-videos">橫式長片</h2><small id="c-videos"></small></div>
+    <div class="list" id="videos"></div>
+  </section>
+
+  <section aria-labelledby="h-wip">
+    <div class="sechead"><h2 id="h-wip">製作中</h2><small>做完會移到上面兩區</small></div>
+    <div class="list" id="wip"></div>
+  </section>
+
+  <section aria-labelledby="h-other">
+    <div class="sechead"><h2 id="h-other">其他 HTML</h2><small>腳本對照頁、上架資料，都只在本機</small></div>
+    <div class="list" id="other"></div>
+  </section>
+
+  <footer>
+    <p id="updated"></p>
+    <p>這一頁沒有對外宣傳，也請搜尋引擎不要收錄；但網址本身任何人都打得開。</p>
+  </footer>
+
+  <noscript>
+    <p>這一頁需要 JavaScript 才能列出項目。斯圖卡說明書：
+    <a href="https://cms-ai-media.github.io/3d-models/Junkers-Ju-87A-Stuka/">cms-ai-media.github.io/3d-models/Junkers-Ju-87A-Stuka/</a></p>
+  </noscript>
+</div>
+
+<script>
+/* ============================================================
+   資料：新增或更新項目只改這一段。
+   - manuals：一份說明書一筆。latest 是最新版；有 url 就是已上線。
+     langs 是 [按鈕文字, 網址後面加的 #語言]。others 是舊版和其他版本。
+   - videos：只收橫式長片（不收直式 Shorts）。state：public／private／none。
+   - path 都從 D:\3D_model_buildings 算起，用正斜線寫。
+   - img 只給已經公開的項目，圖放在 index-img/（640×360）。
+   ============================================================ */
+const CATALOG = {
+  updated: '2026-12-27',
+  root: 'D:\\3D_model_buildings',
+
+  quick: [
+    { label: 'YouTube 頻道', href: 'https://www.youtube.com/channel/UCUdvqeWAYFhvQWwKiHeVlYQ' },
+    { label: 'YouTube Studio', href: 'https://studio.youtube.com/channel/UCUdvqeWAYFhvQWwKiHeVlYQ' },
+    { label: 'GitHub 檔案庫', href: 'https://github.com/cms-ai-media/3d-models' }
+  ],
+
+  manuals: [
+    {
+      name: 'Ju 87A 斯圖卡',
+      en: 'Junkers Ju 87A Stuka',
+      facts: ['Trumpeter 03213，1/32', '13 段 195 步，加總組合 17 步', '313 個零件', '英、中、日'],
+      img: 'index-img/stuka.jpg',
+      latest: {
+        label: '三語版 aircraft_ml_v2',
+        date: '2026-12-26',
+        url: 'https://cms-ai-media.github.io/3d-models/Junkers-Ju-87A-Stuka/',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'ju-87A-Stuka/3D/aircraft_ml_v2/Ju87A_aircraft_3D_ML_V2.html'
+      },
+      others: [
+        { name: 'aircraft_v4', why: '中文版，三語版的來源', path: 'ju-87A-Stuka/3D/aircraft_v4/Ju87A_aircraft_3D.html' },
+        { name: 'aircraft_ml_v1', why: '三語第一版，有 4 處零件標錯，不要再用', path: 'ju-87A-Stuka/3D/aircraft_ml_v1/Ju87A_aircraft_3D_ML_V1.html' },
+        { name: 'aircraft_v3', why: '有 4 處零件標錯，不要再用', path: 'ju-87A-Stuka/3D/aircraft_v3/Ju87A_aircraft_3D.html' },
+        { name: 'aircraft_v2', why: '還沒有步驟圓點', path: 'ju-87A-Stuka/3D/aircraft_v2/Ju87A_aircraft_3D.html' },
+        { name: 'aircraft_v1', why: '還沒有總組合和速度滑桿', path: 'ju-87A-Stuka/3D/aircraft_v1/Ju87A_aircraft_3D.html' },
+        { name: 'cockpit_v4', why: '駕駛艙，說明書步驟 3 完整版，37 步', path: 'ju-87A-Stuka/3D/cockpit_v4/Ju87A_step3_cockpit_3D.html' },
+        { name: 'cockpit_v3', why: '駕駛艙，加了固定工具列', path: 'ju-87A-Stuka/3D/cockpit_v3/Ju87A_step3_cockpit_3D.html' },
+        { name: 'cockpit_v2', why: '駕駛艙，步驟 3 完整模型', path: 'ju-87A-Stuka/3D/cockpit_v2/Ju87A_step3_cockpit_3D.html' },
+        { name: 'cockpit_v1', why: '第一段試驗，步驟 3 前半', path: 'ju-87A-Stuka/3D/cockpit_v1/Ju87A_cockpit_3D.html' }
+      ]
+    },
+    {
+      name: '潮鷺 TIDE HERON',
+      en: 'Original Mecha',
+      facts: ['原創機甲', '原版、B2 磐石、C3 天翎，三款都能組裝', '英、中、日'],
+      latest: {
+        label: '三語版 ML_V1',
+        date: '2026-12-26',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'Original-TideHeron/3D/full_v7/TideHeron_full_3D_ML_V1.html'
+      },
+      others: [
+        { name: 'full_v7', why: '中文版，三款都能組裝、看卡榫、動動看', path: 'Original-TideHeron/3D/full_v7/TideHeron_full_3D_v7.html' },
+        { name: 'full_v6', why: '外型示範：原版、B2、C3', path: 'Original-TideHeron/3D/full_v6/TideHeron_full_3D_v6.html' },
+        { name: 'full_v6 挑選頁', why: '三種造型 × 三套配色，九款挑選', path: 'Original-TideHeron/3D/full_v6/TideHeron_pick_9_v6.html' },
+        { name: 'full_v5', why: '六個一鍵對戰姿勢', path: 'Original-TideHeron/3D/full_v5/TideHeron_full_3D_v5.html' },
+        { name: 'full_v4', why: '第一個完整機體', path: 'Original-TideHeron/3D/full_v4/TideHeron_full_3D_v4.html' },
+        { name: 'upper_v3', why: '上半身', path: 'Original-TideHeron/3D/upper_v3/TideHeron_upper_3D_v3.html' },
+        { name: 'arm_v2', why: '右臂，加真卡榫', path: 'Original-TideHeron/3D/arm_v2/TideHeron_arm_3D_v2.html' },
+        { name: 'arm_v1', why: '右臂，第一次試做', path: 'Original-TideHeron/3D/arm_v1/TideHeron_arm_3D.html' }
+      ]
+    },
+    {
+      name: 'M4A3E8 雪曼',
+      en: 'M4A3E8 Sherman "Easy Eight"',
+      facts: ['Rye Field Model RM-5042，1/35，全內構', '16 段', '956 個零件', '英、中、日'],
+      latest: {
+        label: 'tank_v1 第二版',
+        date: '2026-12-27',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual_v2.html'
+      },
+      others: [
+        { name: 'tank_v1 第一版', why: '收起置物架時油桶會穿過背板', path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual.html' }
+      ]
+    }
+  ],
+
+  videos: [
+    {
+      name: '從斯圖卡到原創機甲：一份可以轉著看的說明書',
+      en: 'From Stuka to Original Mecha: A Manual You Can Turn Around',
+      duration: '25:54',
+      facts: ['語音：中、英、日', '字幕：中、英、日'],
+      state: 'public',
+      id: '57GXxDbjrd0',
+      date: '2026-12-27',
+      img: 'index-img/film.jpg',
+      files: [
+        { why: '上傳用，中文語音', path: 'video_1/film_v7_youtube_zh.mp4' },
+        { why: '自己看，三種語音加三份字幕', path: 'video_1/film_v7_three_languages.mp4' }
+      ]
+    },
+    {
+      name: '950 多個零件、全內構：M4A3E8 雪曼自己組起來',
+      en: '950+ Parts, Full Interior: M4A3E8 Sherman Builds Itself',
+      duration: '2:01',
+      facts: ['只有配樂，沒有旁白', '標題和說明：英、中、日'],
+      state: 'private',
+      id: 'mDBhfYpokD4',
+      date: '2026-12-27',
+      files: [
+        { why: '上傳的檔案', path: 'Tank-Sherman/video/M4A3E8_intro_v2.mp4' }
+      ]
+    }
+  ],
+
+  /* 本機的橫式影片：毛片和螢幕錄影，收在「橫式長片」最下面 */
+  localVideos: [
+    { name: '長片毛片 v1 到 v6', why: '已被第七版取代', path: 'video_1' },
+    { name: '斯圖卡螢幕錄影 4 支', why: 'Full 2:17、Engine 0:54、interior 0:49、Prime_assembly 0:26', path: 'ju-87A-Stuka/3D_video' },
+    { name: '潮鷺螢幕錄影', why: '3:02', path: 'Original-TideHeron/V1_2026-12-25_19-42-56.mp4' }
+  ],
+
+  wip: [
+    { name: '雪曼兩頁版 tank_v2', why: '說明書一頁，質感、姿勢、場景另一頁，左上角一個按鍵切換', path: 'Tank-Sherman/3D/tank_v2' },
+    { name: '雪曼動態影片 Sherman on the Move', why: '雨林、沙漠、雪林；橫式，還沒上傳', path: 'Tank-Sherman/render/v1/out/film' },
+    { name: 'T-72M1', why: 'Amusing Hobby 35A038，1/35，全內構；資料核驗中', path: 'Tank-T72M1' }
+  ],
+
+  otherHtml: [
+    { name: '長片腳本對照頁 v4', why: '旁白和畫面逐句對照；v1 到 v3 在同一個資料夾', path: 'video_1/script_full_v4.html' },
+    { name: '斯圖卡段腳本對照頁 v2', why: '照片和說明書同一步的對照', path: 'video_1/seg2_stuka_script_v2.html' },
+    { name: '短片的三語標題和說明', why: '七支 Shorts 上架用', path: 'video_2/upload/titles_and_descriptions_v1.html' }
+  ]
+};
+
+/* ============================================================
+   以下是畫面，平常不用改。
+   從這台電腦直接打開這個檔案時（file:），本機檔案會變成可以點的連結。
+   ============================================================ */
+const LOCAL = location.protocol === 'file:';
+
+function $(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else e.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) e.append(kid);
+  return e;
+}
+
+const winPath = p => CATALOG.root + '\\' + p.replace(/\//g, '\\');
+const fileUrl = (p, hash) => 'file:///' + encodeURI((CATALOG.root + '/' + p).replace(/\\/g, '/')) + (hash || '');
+const outLink = (cls, href, text) => $('a', { class: cls, href, target: '_blank', rel: 'noopener', text });
+
+function legacyCopy(text) {
+  const t = $('textarea', { 'aria-hidden': 'true', style: 'position:fixed;left:-999px;top:0' });
+  t.value = text;
+  document.body.append(t);
+  t.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+  t.remove();
+  return ok;
+}
+
+function copyButton(text, label) {
+  const b = $('button', { class: 'btn quiet', type: 'button', text: label });
+  b.addEventListener('click', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(text); }
+    catch (err) { ok = legacyCopy(text); }
+    b.textContent = ok ? '已複製' : '沒複製到，請手動選取';
+    setTimeout(() => { b.textContent = label; }, 1600);
+  });
+  return b;
+}
+
+/* 一個本機檔案或資料夾：說明、路徑、打開（只有本機）、複製路徑 */
+function pathRow(p, why) {
+  return $('div', { class: 'pathrow' },
+    why && $('span', { class: 'note', text: why }),
+    $('code', { text: winPath(p) }),
+    LOCAL && $('a', { class: 'btn quiet', href: fileUrl(p), text: '打開' }),
+    copyButton(winPath(p), '複製路徑'));
+}
+
+function pill(kind, text) { return $('span', { class: 'pill ' + kind, text }); }
+
+function thumb(src, alt) {
+  return src
+    ? $('div', { class: 'thumb' }, $('img', { src, alt, width: 640, height: 360, loading: 'lazy' }))
+    : $('div', { class: 'thumb blank', 'aria-hidden': 'true' });
+}
+
+function facts(list, first) {
+  return $('p', { class: 'facts' }, first, list.map(t => $('span', { text: t })));
+}
+
+function subList(title, rows) {
+  if (!rows || !rows.length) return null;
+  return $('details', {},
+    $('summary', { text: title + '（' + rows.length + '）' }),
+    $('ul', { class: 'subs' }, rows.map(r =>
+      $('li', { class: 'sub', 'data-search': [r.name, r.why, r.path].join(' ').toLowerCase() },
+        $('span', { class: 'name', text: r.name }),
+        $('span', { class: 'why', text: r.why }),
+        pathRow(r.path)))));
+}
+
+function searchText(...parts) { return parts.flat(Infinity).filter(Boolean).join(' ').toLowerCase(); }
+
+function manualCard(m) {
+  const v = m.latest;
+  const online = !!v.url;
+  const buttons = [];
+  if (online) {
+    v.langs.forEach(([label, hash], i) => buttons.push(outLink('btn' + (i ? '' : ' primary'), v.url + hash, label)));
+    buttons.push(copyButton(v.url, '複製網址'));
+  } else if (LOCAL) {
+    v.langs.forEach(([label, hash], i) => buttons.push($('a', { class: 'btn' + (i ? '' : ' primary'), href: fileUrl(v.path, hash), text: label })));
+  }
+  return $('article', {
+      class: 'item',
+      'data-search': searchText(m.name, m.en, m.facts, v.label, v.path, v.url, online ? '線上 online' : '只在本機 local',
+        (m.others || []).map(o => [o.name, o.why, o.path]))
+    },
+    thumb(online && m.img, m.name + ' 說明書畫面'),
+    $('div', { class: 'body' },
+      $('div', { class: 'head' },
+        $('h3', { text: m.name }),
+        $('span', { class: 'en', text: m.en }),
+        online ? pill('ok', '線上') : pill('off', '只在本機')),
+      facts(m.facts),
+      $('div', { class: 'latest' },
+        $('p', { class: 'vline' },
+          $('span', { class: 'tag', text: '最新版' }),
+          $('b', { text: v.label }),
+          $('time', { datetime: v.date, text: v.date })),
+        buttons.length ? $('div', { class: 'actions' }, buttons) : null,
+        pathRow(v.path, online ? '本機的同一份' : null)),
+      subList('舊版和其他版本', m.others)));
+}
+
+const VIDEO_STATE = { public: ['ok', '公開'], private: ['off', '私人'], none: ['wait', '還沒上傳'] };
+
+function videoCard(v) {
+  const [kind, word] = VIDEO_STATE[v.state];
+  const watch = v.id && 'https://youtu.be/' + v.id;
+  const buttons = v.id ? [
+    outLink('btn primary', watch, '在 YouTube 看'),
+    outLink('btn', 'https://studio.youtube.com/video/' + v.id + '/edit', '到 Studio 編輯'),
+    copyButton(watch, '複製網址')
+  ] : [];
+  return $('article', {
+      class: 'item',
+      'data-search': searchText(v.name, v.en, v.duration, v.facts, word, v.id, 'youtube', (v.files || []).map(f => [f.why, f.path]))
+    },
+    thumb(v.state === 'public' && v.img, v.name + ' 封面'),
+    $('div', { class: 'body' },
+      $('div', { class: 'head' }, $('h3', { text: v.name }), pill(kind, word)),
+      $('span', { class: 'en', text: v.en }),
+      facts(v.facts.concat(v.date ? ['上傳 ' + v.date] : []), $('span', { class: 'dur', text: v.duration })),
+      buttons.length ? $('div', { class: 'actions' }, buttons) : null,
+      (v.files || []).map(f => pathRow(f.path, f.why))));
+}
+
+function plainRow(r, kind, word) {
+  return $('article', { class: 'item plain', 'data-search': searchText(r.name, r.why, r.path, word) },
+    $('div', { class: 'body' },
+      $('div', { class: 'head' }, $('h3', { text: r.name }), kind && pill(kind, word)),
+      pathRow(r.path, r.why)));
+}
+
+function localVideoBlock(rows) {
+  const block = subList('本機的毛片和螢幕錄影', rows);
+  return $('article', { class: 'item plain', 'data-search': searchText(rows.map(r => [r.name, r.why, r.path]), '毛片 螢幕錄影') },
+    $('div', { class: 'body' }, block));
+}
+
+/* ---- 畫出來 ---- */
+const C = CATALOG;
+const onlineCount = C.manuals.filter(m => m.latest.url).length;
+const publicCount = C.videos.filter(v => v.state === 'public').length;
+
+document.getElementById('summary').append(
+  $('span', { text: C.manuals.length + ' 份說明書，' + onlineCount + ' 份在線上' }),
+  $('span', { text: C.videos.length + ' 支橫式長片，' + publicCount + ' 支公開' }),
+  $('span', { text: '更新於 ' + C.updated }));
+document.getElementById('quick').append(...C.quick.map(q => outLink('btn', q.href, q.label)));
+document.getElementById('hint').append(...(LOCAL
+  ? [$('b', { text: '你是從這台電腦打開這一頁的：' }), '本機的檔案可以直接按「打開」。']
+  : [$('b', { text: '線上的項目一點就開。' }), '只在本機的，按「複製路徑」，再貼到這台電腦瀏覽器的網址列。']));
+document.getElementById('c-manuals').textContent = C.manuals.length + ' 份，' + onlineCount + ' 份在線上';
+document.getElementById('c-videos').textContent = C.videos.length + ' 支，不含直式 Shorts';
+document.getElementById('updated').textContent = '更新於 ' + C.updated + '。本機路徑都在 ' + C.root + ' 底下。';
+
+document.getElementById('manuals').append(...C.manuals.map(manualCard));
+document.getElementById('videos').append(...C.videos.map(videoCard), localVideoBlock(C.localVideos));
+document.getElementById('wip').append(...C.wip.map(r => plainRow(r, 'wait', '製作中')));
+document.getElementById('other').append(...C.otherHtml.map(r => plainRow(r)));
+
+/* ---- 篩選 ---- */
+function applyFilter(raw) {
+  const q = raw.trim().toLowerCase();
+  for (const list of document.querySelectorAll('.list')) {
+    let shown = 0;
+    for (const item of list.querySelectorAll('.item')) {
+      const hit = !q || item.dataset.search.includes(q);
+      item.hidden = !hit;
+      if (!hit) continue;
+      shown++;
+      const subs = [...item.querySelectorAll('.sub')];
+      const subHits = q ? subs.filter(s => s.dataset.search.includes(q)) : [];
+      subs.forEach(s => { s.hidden = subHits.length > 0 && !subHits.includes(s); });
+      if (subHits.length) item.querySelector('details').open = true;
+    }
+    let note = list.querySelector('.empty');
+    if (!shown && !note) list.append(note = $('p', { class: 'empty' }));
+    if (note) { note.hidden = shown > 0; note.textContent = '這一區沒有符合「' + raw.trim() + '」的項目。'; }
+  }
+}
+document.getElementById('q').addEventListener('input', e => applyFilter(e.target.value));
+</script>
+</body>
+</html>
