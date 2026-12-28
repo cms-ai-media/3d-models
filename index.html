@@ -260,27 +260,29 @@ const CATALOG = {
     {
       name: 'M4A3E8 雪曼',
       en: 'M4A3E8 Sherman "Easy Eight"',
-      facts: ['Rye Field Model RM-5042，1/35，全內構', '16 段', '956 個零件', '英、中、日', '兩頁：組裝說明書和實景展示', '最新版的展示頁多了 Move 分頁：即時操作，帶質感'],
+      facts: ['Rye Field Model RM-5042，1/35，全內構', '16 段', '956 個零件', '英、中、日', '兩頁：組裝說明書和實景展示', 'V3 是現行版本：展示頁多了 Move 分頁，即時操作，帶質感', 'Move 可以切換平路和崎嶇路，有機槍短點射'],
       img: 'index-img/sherman.jpg',
       latest: {
-        label: 'tank_v3 兩頁版，展示頁多了 Move 分頁，影片靜音',
+        label: 'V3（tank_v3）現行版本，兩頁版加 Move 分頁，影片靜音',
         date: '2026-12-27',
         langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
-        path: 'Tank-Sherman/3D/tank_v3/M4A3E8_3D_manual_v4_silent.html'
+        path: 'Tank-Sherman/3D/tank_v3/M4A3E8_3D_manual_v5_silent.html'
       },
       online: {
-        label: 'tank_v2 兩頁版，影片靜音',
+        label: 'V2（tank_v2）舊版，兩頁版，影片靜音',
         date: '2026-12-27',
-        why: '沒有 Move 分頁；其餘和最新版相同',
+        why: '舊版：沒有 Move 分頁；其餘和現行版本相同',
         url: 'https://cms-ai-media.github.io/3d-models/M4A3E8-Sherman/',
         langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
         path: 'Tank-Sherman/3D/tank_v2/M4A3E8_3D_manual_v3_silent.html'
       },
       others: [
-        { name: 'tank_v3 兩頁版，影片有配樂', why: '和最新版相同，只多了配樂；70 MB', path: 'Tank-Sherman/3D/tank_v3/M4A3E8_3D_manual_v4.html' },
+        { name: 'V3 有配樂', why: '和現行版本相同，只多了配樂；70 MB', path: 'Tank-Sherman/3D/tank_v3/M4A3E8_3D_manual_v5.html' },
+        { name: 'V3 前一次打包，影片靜音', why: 'Move 還沒有機槍短點射和崎嶇路；砲塔轉過駕駛艙門時會碰到', path: 'Tank-Sherman/3D/tank_v3/M4A3E8_3D_manual_v4_silent.html' },
+        { name: 'V3 前一次打包，影片有配樂', why: '同上，只多了配樂', path: 'Tank-Sherman/3D/tank_v3/M4A3E8_3D_manual_v4.html' },
         { name: 'move_v2 單獨的 Move 頁', why: '只有 Move，三語，33 MB；檢查引擎用', path: 'Tank-Sherman/3D/move_v2/work/move_c.html' },
         { name: 'move_v1 Move 試做', why: '第一次試做，只有中文，還沒減面（213 萬個三角形）', path: 'Tank-Sherman/3D/move_v1/M4A3E8_move_trial_v1.html' },
-        { name: 'tank_v2 兩頁版，影片有配樂', why: '和線上的相同，只多了配樂；配樂能不能用在 YouTube 以外的網頁還沒確認，所以線上放靜音的', path: 'Tank-Sherman/3D/tank_v2/M4A3E8_3D_manual_v3.html' },
+        { name: 'V2 舊版，影片有配樂', why: '和線上的相同，只多了配樂；配樂能不能用在 YouTube 以外的網頁還沒確認，所以線上放靜音的', path: 'Tank-Sherman/3D/tank_v2/M4A3E8_3D_manual_v3.html' },
         { name: 'tank_v2 傳輸用複本', why: '和有配樂的兩頁版相同，裡面的影片是 720p，檔案 28 MB', path: 'Tank-Sherman/3D/tank_v2/M4A3E8_3D_manual_v3_small.html' },
         { name: 'tank_v1 第二版', why: '只有組裝說明書，沒有實景展示頁', path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual_v2.html' },
         { name: 'tank_v1 第一版', why: '收起置物架時油桶會穿過背板', path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual.html' }
@@ -337,9 +339,9 @@ const CATALOG = {
       facts: ['只有配樂，沒有旁白', '字卡和名牌：英、中、日各一支', '全片用即時模型在瀏覽器裡錄的', '七段：泥和懸吊、素模、外殼透明、剖面、乘員、動力到履帶、合回來'],
       state: 'none',
       files: [
-        { why: '英文字卡', path: 'Tank-Sherman/video/explore_v1/M4A3E8_inside_the_3D_model_v1_en.mp4' },
-        { why: '中文字卡', path: 'Tank-Sherman/video/explore_v1/M4A3E8_inside_the_3D_model_v1_zh.mp4' },
-        { why: '日文字卡', path: 'Tank-Sherman/video/explore_v1/M4A3E8_inside_the_3D_model_v1_ja.mp4' },
+        { why: '英文字卡', path: 'Tank-Sherman/video/explore_v1/M4A3E8_inside_the_3D_model_v2_en.mp4' },
+        { why: '中文字卡', path: 'Tank-Sherman/video/explore_v1/M4A3E8_inside_the_3D_model_v2_zh.mp4' },
+        { why: '日文字卡', path: 'Tank-Sherman/video/explore_v1/M4A3E8_inside_the_3D_model_v2_ja.mp4' },
         { why: '做法說明、傳輸用小檔', path: 'Tank-Sherman/video/explore_v1' }
       ]
     }
