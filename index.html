@@ -253,14 +253,16 @@ const CATALOG = {
     {
       name: 'M4A3E8 雪曼',
       en: 'M4A3E8 Sherman "Easy Eight"',
-      facts: ['Rye Field Model RM-5042，1/35，全內構', '16 段', '956 個零件', '英、中、日'],
+      facts: ['Rye Field Model RM-5042，1/35，全內構', '16 段', '956 個零件', '英、中、日', '兩頁：組裝說明書和實景展示'],
       latest: {
-        label: 'tank_v1 第二版',
+        label: 'tank_v2 兩頁版',
         date: '2026-12-27',
         langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
-        path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual_v2.html'
+        path: 'Tank-Sherman/3D/tank_v2/M4A3E8_3D_manual_v3.html'
       },
       others: [
+        { name: 'tank_v2 傳輸用複本', why: '和兩頁版相同，裡面的影片是 720p，檔案 28 MB', path: 'Tank-Sherman/3D/tank_v2/M4A3E8_3D_manual_v3_small.html' },
+        { name: 'tank_v1 第二版', why: '只有組裝說明書，沒有實景展示頁', path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual_v2.html' },
         { name: 'tank_v1 第一版', why: '收起置物架時油桶會穿過背板', path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual.html' }
       ]
     }
@@ -292,6 +294,19 @@ const CATALOG = {
       files: [
         { why: '上傳的檔案', path: 'Tank-Sherman/video/M4A3E8_intro_v2.mp4' }
       ]
+    },
+    {
+      name: '雪曼開動了：雨林、沙漠、雪林',
+      en: 'Sherman on the Move: Jungle, Desert, Snow',
+      duration: '0:38',
+      facts: ['只有配樂，沒有旁白', '字卡：英、中、日各一支'],
+      state: 'none',
+      files: [
+        { why: '上傳用，英文字卡', path: 'Tank-Sherman/render/v1/out/film/M4A3E8_on_the_move_v1_en.mp4' },
+        { why: '上傳用，中文字卡', path: 'Tank-Sherman/render/v1/out/film/M4A3E8_on_the_move_v1_zh.mp4' },
+        { why: '上傳用，日文字卡', path: 'Tank-Sherman/render/v1/out/film/M4A3E8_on_the_move_v1_ja.mp4' },
+        { why: '封面、標題和說明、傳輸用小檔', path: 'Tank-Sherman/render/v1/out/film' }
+      ]
     }
   ],
 
@@ -303,8 +318,6 @@ const CATALOG = {
   ],
 
   wip: [
-    { name: '雪曼兩頁版 tank_v2', why: '說明書一頁，質感、姿勢、場景另一頁，左上角一個按鍵切換', path: 'Tank-Sherman/3D/tank_v2' },
-    { name: '雪曼動態影片 Sherman on the Move', why: '雨林、沙漠、雪林；橫式，還沒上傳', path: 'Tank-Sherman/render/v1/out/film' },
     { name: 'T-72M1', why: 'Amusing Hobby 35A038，1/35，全內構；資料核驗中', path: 'Tank-T72M1' }
   ],
 
