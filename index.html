@@ -93,6 +93,8 @@ h3{margin:0;font:700 19px/1.35 var(--body);text-wrap:balance}
 .vline{margin:0;font-size:15px}
 .vline .tag{display:inline-block;margin-right:8px;padding:1px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent-text);font:600 12.5px/1.6 var(--body)}
 .vline time{margin-left:8px;color:var(--muted);font:500 14px/1 var(--display);letter-spacing:.02em}
+.vline .vwhy{margin-left:10px;color:var(--muted);font-size:14px}
+.latest + .latest{border-top:1px dashed var(--line);padding-top:10px}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);font:600 14.5px/1.2 var(--body);text-decoration:none;cursor:pointer}
@@ -180,8 +182,10 @@ footer p{margin:0 0 4px}
   </footer>
 
   <noscript>
-    <p>這一頁需要 JavaScript 才能列出項目。斯圖卡說明書：
-    <a href="https://cms-ai-media.github.io/3d-models/Junkers-Ju-87A-Stuka/">cms-ai-media.github.io/3d-models/Junkers-Ju-87A-Stuka/</a></p>
+    <p>這一頁需要 JavaScript 才能列出項目。線上的說明書：
+    <a href="https://cms-ai-media.github.io/3d-models/Junkers-Ju-87A-Stuka/">斯圖卡</a>、
+    <a href="https://cms-ai-media.github.io/3d-models/TideHeron-Original-Mecha/">潮鷺</a>、
+    <a href="https://cms-ai-media.github.io/3d-models/M4A3E8-Sherman/">雪曼</a></p>
   </noscript>
 </div>
 
@@ -190,6 +194,7 @@ footer p{margin:0 0 4px}
    資料：新增或更新項目只改這一段。
    - manuals：一份說明書一筆。latest 是最新版；有 url 就是已上線。
      langs 是 [按鈕文字, 網址後面加的 #語言]。others 是舊版和其他版本。
+     線上放的不是最新版時，把那一版寫在 online（和 latest 同樣的欄位，why 是和最新版差在哪）。
    - videos：只收橫式長片（不收直式 Shorts）。state：public／private／none。
    - path 都從 D:\3D_model_buildings 算起，用正斜線寫。
    - img 只給已經公開的項目，圖放在 index-img/（640×360）。
@@ -233,9 +238,11 @@ const CATALOG = {
       name: '潮鷺 TIDE HERON',
       en: 'Original Mecha',
       facts: ['原創機甲', '原版、B2 磐石、C3 天翎，三款都能組裝', '英、中、日'],
+      img: 'index-img/tideheron.jpg',
       latest: {
         label: '三語版 ML_V1',
         date: '2026-12-26',
+        url: 'https://cms-ai-media.github.io/3d-models/TideHeron-Original-Mecha/',
         langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
         path: 'Original-TideHeron/3D/full_v7/TideHeron_full_3D_ML_V1.html'
       },
@@ -254,6 +261,15 @@ const CATALOG = {
       name: 'M4A3E8 雪曼',
       en: 'M4A3E8 Sherman "Easy Eight"',
       facts: ['Rye Field Model RM-5042，1/35，全內構', '16 段', '956 個零件', '英、中、日', '兩頁：組裝說明書和實景展示'],
+      img: 'index-img/sherman.jpg',
+      online: {
+        label: 'tank_v1 第二版',
+        date: '2026-12-27',
+        why: '只有組裝說明書，沒有實景展示頁',
+        url: 'https://cms-ai-media.github.io/3d-models/M4A3E8-Sherman/',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual_v2.html'
+      },
       latest: {
         label: 'tank_v2 兩頁版',
         date: '2026-12-27',
@@ -262,7 +278,6 @@ const CATALOG = {
       },
       others: [
         { name: 'tank_v2 傳輸用複本', why: '和兩頁版相同，裡面的影片是 720p，檔案 28 MB', path: 'Tank-Sherman/3D/tank_v2/M4A3E8_3D_manual_v3_small.html' },
-        { name: 'tank_v1 第二版', why: '只有組裝說明書，沒有實景展示頁', path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual_v2.html' },
         { name: 'tank_v1 第一版', why: '收起置物架時油桶會穿過背板', path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual.html' }
       ]
     }
@@ -409,19 +424,33 @@ function subList(title, rows) {
 
 function searchText(...parts) { return parts.flat(Infinity).filter(Boolean).join(' ').toLowerCase(); }
 
-function manualCard(m) {
-  const v = m.latest;
-  const online = !!v.url;
+/* 一個版本：標籤、版本名、日期、按鈕（線上的開網址，本機的只在 file: 才有）、本機路徑 */
+function versionBlock(tag, v) {
   const buttons = [];
-  if (online) {
+  if (v.url) {
     v.langs.forEach(([label, hash], i) => buttons.push(outLink('btn' + (i ? '' : ' primary'), v.url + hash, label)));
     buttons.push(copyButton(v.url, '複製網址'));
   } else if (LOCAL) {
     v.langs.forEach(([label, hash], i) => buttons.push($('a', { class: 'btn' + (i ? '' : ' primary'), href: fileUrl(v.path, hash), text: label })));
   }
+  return $('div', { class: 'latest' },
+    $('p', { class: 'vline' },
+      $('span', { class: 'tag', text: tag }),
+      $('b', { text: v.label }),
+      $('time', { datetime: v.date, text: v.date }),
+      v.why && $('span', { class: 'vwhy', text: v.why })),
+    buttons.length ? $('div', { class: 'actions' }, buttons) : null,
+    pathRow(v.path, v.url ? '本機的同一份' : null));
+}
+
+function manualCard(m) {
+  const v = m.latest;
+  const web = v.url ? null : m.online;      /* 線上放的是比較舊的那一版 */
+  const online = !!(v.url || web);
   return $('article', {
       class: 'item',
       'data-search': searchText(m.name, m.en, m.facts, v.label, v.path, v.url, online ? '線上 online' : '只在本機 local',
+        web && [web.label, web.why, web.path, web.url, '最新版只在本機'],
         (m.others || []).map(o => [o.name, o.why, o.path]))
     },
     thumb(online && m.img, m.name + ' 說明書畫面'),
@@ -429,15 +458,11 @@ function manualCard(m) {
       $('div', { class: 'head' },
         $('h3', { text: m.name }),
         $('span', { class: 'en', text: m.en }),
-        online ? pill('ok', '線上') : pill('off', '只在本機')),
+        online ? pill('ok', '線上') : pill('off', '只在本機'),
+        web && pill('off', '最新版只在本機')),
       facts(m.facts),
-      $('div', { class: 'latest' },
-        $('p', { class: 'vline' },
-          $('span', { class: 'tag', text: '最新版' }),
-          $('b', { text: v.label }),
-          $('time', { datetime: v.date, text: v.date })),
-        buttons.length ? $('div', { class: 'actions' }, buttons) : null,
-        pathRow(v.path, online ? '本機的同一份' : null)),
+      web && versionBlock('線上版', web),
+      versionBlock('最新版', v),
       subList('舊版和其他版本', m.others)));
 }
 
@@ -479,7 +504,7 @@ function localVideoBlock(rows) {
 
 /* ---- 畫出來 ---- */
 const C = CATALOG;
-const onlineCount = C.manuals.filter(m => m.latest.url).length;
+const onlineCount = C.manuals.filter(m => m.latest.url || m.online).length;
 const publicCount = C.videos.filter(v => v.state === 'public').length;
 
 document.getElementById('summary').append(
