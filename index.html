@@ -166,7 +166,7 @@ footer p{margin:0 0 4px}
     <div class="list" id="videos"></div>
   </section>
 
-  <section aria-labelledby="h-wip">
+  <section aria-labelledby="h-wip" id="s-wip">
     <div class="sechead"><h2 id="h-wip">製作中</h2><small>做完會移到上面兩區</small></div>
     <div class="list" id="wip"></div>
   </section>
@@ -185,7 +185,8 @@ footer p{margin:0 0 4px}
     <p>這一頁需要 JavaScript 才能列出項目。線上的說明書：
     <a href="https://cms-ai-media.github.io/3d-models/Junkers-Ju-87A-Stuka/">斯圖卡</a>、
     <a href="https://cms-ai-media.github.io/3d-models/TideHeron-Original-Mecha/">潮鷺</a>、
-    <a href="https://cms-ai-media.github.io/3d-models/M4A3E8-Sherman/">雪曼</a></p>
+    <a href="https://cms-ai-media.github.io/3d-models/M4A3E8-Sherman/">雪曼</a>、
+    <a href="https://cms-ai-media.github.io/3d-models/T-72M1/">T-72M1</a></p>
   </noscript>
 </div>
 
@@ -281,6 +282,26 @@ const CATALOG = {
         { name: 'tank_v1 第二版', why: '只有組裝說明書，沒有實景展示頁', path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual_v2.html' },
         { name: 'tank_v1 第一版', why: '收起置物架時油桶會穿過背板', path: 'Tank-Sherman/3D/tank_v1/M4A3E8_3D_manual.html' }
       ]
+    },
+    {
+      name: 'T-72M1',
+      en: 'T-72M1 Main Battle Tank',
+      facts: ['Amusing Hobby 35A038，1/35，全內構', '組裝說明書 484 步', '自動裝彈 23 步', '英、中、日', '三個入口：組裝說明書、自動裝彈、實景展示（含 Move）', '塗裝：東德、芬蘭、敘利亞，另有單色綠'],
+      img: 'index-img/t72m1.jpg',
+      latest: {
+        label: 'tank_v8，影片靜音',
+        date: '2026-12-28',
+        url: 'https://cms-ai-media.github.io/3d-models/T-72M1/',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'Tank-T72M1/3D/tank_v8/T-72M1_3D_manual_v8_silent.html'
+      },
+      others: [
+        { name: 'tank_v8 有配樂', why: '和線上的相同，只多了影片的配樂；80 MB', path: 'Tank-T72M1/3D/tank_v8/T-72M1_3D_manual_v8.html' },
+        { name: 'tank_v8 傳輸用小檔', why: '29 MB，傳到手機用', path: 'Tank-T72M1/3D/tank_v8/T-72M1_3D_manual_v8_small.html' },
+        { name: 'tank_v7', why: '按「隱藏」時，這一步正在組的零件不會消失', path: 'Tank-T72M1/3D/tank_v7/T-72M1_3D_manual_v7.html' },
+        { name: 'tank_v2', why: '只有組裝說明書和自動裝彈，沒有實景展示', path: 'Tank-T72M1/3D/tank_v2/T-72M1_3D_manual_v2.html' },
+        { name: '其他舊版', why: 'tank_v1、v3 到 v6；v3 和 v4 的塗裝按鈕會變灰，不要再用', path: 'Tank-T72M1/3D' }
+      ]
     }
   ],
 
@@ -350,9 +371,7 @@ const CATALOG = {
     { name: '潮鷺螢幕錄影', why: '3:02', path: 'Original-TideHeron/V1_2026-12-25_19-42-56.mp4' }
   ],
 
-  wip: [
-    { name: 'T-72M1', why: 'Amusing Hobby 35A038，1/35，全內構；資料核驗中', path: 'Tank-T72M1' }
-  ],
+  wip: [],
 
   otherHtml: [
     { name: '長片腳本對照頁 v4', why: '旁白和畫面逐句對照；v1 到 v3 在同一個資料夾', path: 'video_1/script_full_v4.html' },
@@ -537,6 +556,7 @@ document.getElementById('updated').textContent = '更新於 ' + C.updated + '。
 
 document.getElementById('manuals').append(...C.manuals.map(manualCard));
 document.getElementById('videos').append(...C.videos.map(videoCard), localVideoBlock(C.localVideos));
+document.getElementById('s-wip').hidden = !C.wip.length;      /* 沒有製作中的項目就不顯示這一區 */
 document.getElementById('wip').append(...C.wip.map(r => plainRow(r, 'wait', '製作中')));
 document.getElementById('other').append(...C.otherHtml.map(r => plainRow(r)));
 
