@@ -196,7 +196,7 @@ footer p{margin:0 0 4px}
    - manuals：一份說明書一筆。latest 是最新版；有 url 就是已上線。
      langs 是 [按鈕文字, 網址後面加的 #語言]。others 是舊版和其他版本。
      線上放的不是最新版時，把那一版寫在 online（和 latest 同樣的欄位，why 是和最新版差在哪）。
-   - videos：只收橫式長片（不收直式 Shorts）。state：public／private／none。
+   - videos：只收橫式長片（不收直式 Shorts）。state：public／scheduled／unlisted／private／none；scheduled 要加 on（公開日期）。
    - path 都從 D:\3D_model_buildings 算起，用正斜線寫。
    - img 只給已經公開的項目，圖放在 index-img/（640×360）。
    ============================================================ */
@@ -307,6 +307,20 @@ const CATALOG = {
 
   videos: [
     {
+      name: '一份可以開動的說明書：1/35 M4A3E8 雪曼，3D 製作全記錄',
+      en: 'A Manual You Can Drive: The Full Story of a 1/35 M4A3E8 Sherman in 3D',
+      duration: '13:06',
+      facts: ['語音：英、中', '字幕：英、中', '標題、說明和封面：英、中、日', '忠實記錄，從念頭到可以自己開動，做錯的地方也放'],
+      state: 'private',
+      id: 'CeRo_WdkEsY',
+      date: '2026-12-28',
+      files: [
+        { why: '上傳的檔案，英文旁白', path: 'Tank-Sherman/video/long_v1/rough_cut_v8_en.mp4' },
+        { why: '中文旁白版，音軌也放進了同一支影片', path: 'Tank-Sherman/video/long_v1/rough_cut_v7_zh.mp4' },
+        { why: '標題、說明欄、封面和做法', path: 'Tank-Sherman/video/long_v1' }
+      ]
+    },
+    {
       name: '從斯圖卡到原創機甲：一份可以轉著看的說明書',
       en: 'From Stuka to Original Mecha: A Manual You Can Turn Around',
       duration: '25:54',
@@ -325,7 +339,8 @@ const CATALOG = {
       en: '950+ Parts, Full Interior: M4A3E8 Sherman Builds Itself',
       duration: '2:01',
       facts: ['只有配樂，沒有旁白', '標題和說明：英、中、日'],
-      state: 'private',
+      state: 'scheduled',
+      on: '12/30',
       id: 'mDBhfYpokD4',
       date: '2026-12-27',
       files: [
@@ -337,7 +352,7 @@ const CATALOG = {
       en: 'From 3D Build Manual to Animation: Texturing and Moving a 1/35 M4A3E8 Sherman in Blender',
       duration: '0:38',
       facts: ['只有配樂，沒有旁白', '上傳的是英文字卡版', '標題和說明：英、中、日', '封面：Sherman on the Move／雪曼開動了', '沒有字卡、沒有聲音的版本嵌在線上的雪曼說明書裡'],
-      state: 'private',
+      state: 'unlisted',
       id: 'YGN0dvaWx7Q',
       date: '2026-12-27',
       files: [
@@ -364,8 +379,6 @@ const CATALOG = {
 
   /* 本機的橫式影片：毛片和螢幕錄影，收在「橫式長片」最下面 */
   localVideos: [
-    { name: '雪曼長片毛片 v8，英文旁白', why: '13:06，英文旁白，英文和中文字幕可開關；從念頭到可以自己開動的完整記錄。有開場白和頻道片頭，畫面和中文版完全相同。毛片，還沒上傳', path: 'Tank-Sherman/video/long_v1/rough_cut_v8_en.mp4' },
-    { name: '雪曼長片毛片 v7，中文旁白版', why: '13:06，中文旁白，中文字幕可開關；秒數和英文版對得上，旁白重配過，沒有被掐掉的地方；開場有開場白和頻道片頭（圖示、名稱、招牌音樂、英文旁白）。還沒上傳', path: 'Tank-Sherman/video/long_v1/rough_cut_v7_zh.mp4' },
     { name: '長片毛片 v1 到 v6', why: '已被第七版取代', path: 'video_1' },
     { name: '斯圖卡螢幕錄影 4 支', why: 'Full 2:17、Engine 0:54、interior 0:49、Prime_assembly 0:26', path: 'ju-87A-Stuka/3D_video' },
     { name: '潮鷺螢幕錄影', why: '3:02', path: 'Original-TideHeron/V1_2026-12-25_19-42-56.mp4' }
@@ -501,10 +514,10 @@ function manualCard(m) {
       subList('舊版和其他版本', m.others)));
 }
 
-const VIDEO_STATE = { public: ['ok', '公開'], private: ['off', '私人'], none: ['wait', '還沒上傳'] };
+const VIDEO_STATE = { public: ['ok', '公開'], scheduled: ['wait', '排定公開'], unlisted: ['off', '有連結才看得到'], private: ['off', '私人'], none: ['wait', '還沒上傳'] };
 
 function videoCard(v) {
-  const [kind, word] = VIDEO_STATE[v.state];
+  const [kind, base] = VIDEO_STATE[v.state], word = v.on ? '排定 ' + v.on + ' 公開' : base;
   const watch = v.id && 'https://youtu.be/' + v.id;
   const buttons = v.id ? [
     outLink('btn primary', watch, '在 YouTube 看'),
