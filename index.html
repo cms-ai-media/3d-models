@@ -144,7 +144,7 @@ footer p{margin:0 0 4px}
 
   <header class="top">
     <h1>3D 模型索引</h1>
-    <p class="lede">做過的互動 3D 組裝說明書和橫式長片，都從這一頁找。直式 Shorts 不收在這裡。</p>
+    <p class="lede">做過的互動 3D 組裝說明書、展示頁和橫式長片，都從這一頁找。直式 Shorts 不收在這裡。</p>
     <p class="summary" id="summary"></p>
     <div class="bar">
       <nav class="quick" id="quick" aria-label="常用連結"></nav>
@@ -157,7 +157,7 @@ footer p{margin:0 0 4px}
   </header>
 
   <section aria-labelledby="h-manuals">
-    <div class="sechead"><h2 id="h-manuals">互動 3D 說明書</h2><small id="c-manuals"></small></div>
+    <div class="sechead"><h2 id="h-manuals">互動 3D 說明書和展示頁</h2><small id="c-manuals"></small></div>
     <div class="list" id="manuals"></div>
   </section>
 
@@ -201,7 +201,7 @@ footer p{margin:0 0 4px}
    - img 只給已經公開的項目，圖放在 index-img/（640×360）。
    ============================================================ */
 const CATALOG = {
-  updated: '2026-12-29',
+  updated: '2026-12-30',
   root: 'D:\\3D_model_buildings',
 
   quick: [
@@ -284,6 +284,24 @@ const CATALOG = {
       ]
     },
     {
+      name: 'M4A3E8 雪曼：車內視角',
+      en: 'Inside the Sherman, 360° View',
+      facts: ['不是組裝說明書，是坐在車裡轉頭看', '七個視角：車長、砲手、裝填手、無線電、駕駛、副駕駛、剖面圖', '五位乘員可以各自顯示或隱藏', '艙門關上（暗）和打開（亮）', '剖面圖可以左右轉', '英、中、日'],
+      latest: {
+        label: '第四版',
+        date: '2026-12-30',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'Tank-Sherman/render/interior_v1/out/Sherman_interior_360_v4.html'
+      },
+      others: [
+        { name: '第四版傳輸用小檔', why: '27 MB，畫質較低，傳到手機用', path: 'Tank-Sherman/render/interior_v1/out/Sherman_interior_360_v4_small.html' },
+        { name: '第三版', why: '五位乘員到齊；手肘姿勢還沒改，剖面圖不能轉', path: 'Tank-Sherman/render/interior_v1/out/Sherman_interior_360_v3.html' },
+        { name: '第二版', why: '只有砲手、駕駛、副駕駛三位乘員', path: 'Tank-Sherman/render/interior_v1/out/Sherman_interior_360_v2.html' },
+        { name: '第一版', why: '第一次試做', path: 'Tank-Sherman/render/interior_v1/out/Sherman_interior_360_v1.html' },
+        { name: '單張圖', why: '第四版每個座位的明暗圖；五人同框剖面圖在旁邊的 crew_v4', path: 'Tank-Sherman/render/interior_v1/out/stills_v4' }
+      ]
+    },
+    {
       name: 'T-72M1',
       en: 'T-72M1 Main Battle Tank',
       facts: ['Amusing Hobby 35A038，1/35，全內構', '組裝說明書 484 步', '自動裝彈 23 步', '英、中、日', '三個入口：組裝說明書、自動裝彈、實景展示（含 Move）', '塗裝：東德、芬蘭、敘利亞，另有單色綠'],
@@ -302,10 +320,68 @@ const CATALOG = {
         { name: 'tank_v2', why: '只有組裝說明書和自動裝彈，沒有實景展示', path: 'Tank-T72M1/3D/tank_v2/T-72M1_3D_manual_v2.html' },
         { name: '其他舊版', why: 'tank_v1、v3 到 v6；v3 和 v4 的塗裝按鈕會變灰，不要再用', path: 'Tank-T72M1/3D' }
       ]
+    },
+    {
+      name: 'SBD-3/4 無畏式俯衝轟炸機',
+      en: 'Douglas SBD-3/4 Dauntless',
+      facts: ['Merit 61801，1/18', '組裝說明書 166 步，四種塗裝', '英、中、日', '兩頁：組裝說明書和 Move 虛擬互動博物館', '博物館：九個展示點，自動導覽有英、中、日旁白，零件可以直接拖', '有質感、光影和舊化，也可以切回素模'],
+      latest: {
+        label: 'sbd_v4',
+        date: '2026-12-30',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'SBD 18/3D/sbd_v4/SBD-3_3D_manual_v4.html'
+      },
+      others: [
+        { name: 'sbd_v3', why: '平塗畫面，沒有質感；導覽沒有旁白', path: 'SBD 18/3D/sbd_v3/SBD-3_3D_manual_v3.html' },
+        { name: 'sbd_v2', why: '有聲音，引擎還沒有加上管線', path: 'SBD 18/3D/sbd_v2/SBD-3_3D_manual_v2.html' },
+        { name: 'sbd_v1', why: '第一版，還沒有引擎和座艙的聲音', path: 'SBD 18/3D/sbd_v1/SBD-3_3D_manual_v1.html' },
+        { name: '質感圖第二版', why: '七個起始角度加十二張近拍', path: 'SBD 18/render/v2' }
+      ]
+    },
+    {
+      name: 'He 111H-6 駕駛艙',
+      en: 'Heinkel He 111H-6 Cockpit',
+      facts: ['Border BF-018，1/35', '試做版，只有駕駛艙', '67 步', '英、中、日'],
+      latest: {
+        label: '駕駛艙試做 cockpit_v1',
+        date: '2026-12-29',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'HE-111/3D/cockpit_v1/He111H-6_cockpit_3D_manual_v1.html'
+      },
+      others: []
     }
   ],
 
   videos: [
+    {
+      name: 'SBD-3 無畏式俯衝轟炸機 3D 虛擬導覽：全可動部件展示',
+      en: 'SBD-3 Dauntless Virtual Tour – All Movable Parts in Action',
+      duration: '9:29',
+      facts: ['三段旁白接在同一支：英文 0:00、中文 3:09、日文 6:15', '錄自 SBD 說明書的 Move 虛擬互動博物館'],
+      state: 'public',
+      id: '2VHgvH4KmJg',
+      date: '2026-12-30',
+      img: 'index-img/sbd_tour.jpg',
+      files: [
+        { why: '本機的 2560×1440 影片', path: 'SBD 18/Guided_Tour/G_tours_2.mp4' },
+        { why: '三語封面和其他尺寸', path: 'SBD 18/Guided_Tour' }
+      ]
+    },
+    {
+      name: '不只是組裝：1/35 T-72M1 的 3D 組裝說明書，會動，也看得到自動裝彈的剖面',
+      en: 'Beyond Assembly: A 1/35 T-72M1 Model Manual in 3D—Motion and Autoloader Cutaway',
+      duration: '13:29',
+      facts: ['語音：英、中', '字幕：英、中、日', '標題、說明和封面：英、中、日', '忠實記錄，八個版本的成敗'],
+      state: 'scheduled',
+      on: '2027-01-01',
+      id: '3Kj99_tz0JA',
+      date: '2026-12-28',
+      files: [
+        { why: '英文旁白版', path: 'Tank-T72M1/video/long_v1/rough_cut_v4_en.mp4' },
+        { why: '中文旁白版，音軌也放進了同一支影片', path: 'Tank-T72M1/video/long_v1/rough_cut_v4_zh.mp4' },
+        { why: '標題、說明欄、封面和做法', path: 'Tank-T72M1/video/long_v1' }
+      ]
+    },
     {
       name: '一份可以開動的說明書：1/35 M4A3E8 雪曼，3D 製作全記錄',
       en: 'A Manual You Can Drive: The Full Story of a 1/35 M4A3E8 Sherman in 3D',
@@ -365,6 +441,19 @@ const CATALOG = {
       ]
     },
     {
+      name: '斯圖卡全機 3D 組裝錄影',
+      en: 'Blender enhanced | Scale Model User Instruction | Junkers Ju-87A Stuka',
+      duration: '2:17',
+      facts: ['說明書的螢幕錄影，畫面上的字是中文'],
+      state: 'public',
+      id: 'O5TCjtBhtpc',
+      date: '2026-12-25',
+      img: 'index-img/stuka_blender.jpg',
+      files: [
+        { why: '本機的錄影檔', path: 'ju-87A-Stuka/3D_video/Full_2026-12-25_00-03-30.mp4' }
+      ]
+    },
+    {
       name: '走進 3D 模型：M4A3E8 雪曼的懸吊、剖面、乘員位置和動力路徑',
       en: 'Inside the 3D Model: M4A3E8 Sherman Suspension, Sections, Crew Stations and Drive Train',
       duration: '6:40',
@@ -381,12 +470,17 @@ const CATALOG = {
 
   /* 本機的橫式影片：毛片和螢幕錄影，收在「橫式長片」最下面 */
   localVideos: [
+    { name: 'T-72M1 行動影片', why: '0:37，有配樂；英、中、日字卡各一支。沒有聲音的版本嵌在線上的 T-72M1 說明書裡', path: 'Tank-T72M1/render/v1/out/film' },
+    { name: 'T-72M1 開砲短片', why: '0:11，左前方低角度加側面剖面，正常速度和四分之一速度各一次', path: 'Tank-T72M1/video/firing_v1/T-72M1_firing_cutaway_v1.mp4' },
+    { name: 'SBD 七個起始角度', why: '0:47，沒有聲音，每個角度讓能動的部位動一次；分開的七段在同一個資料夾', path: 'SBD 18/render/v1/out/clips_v1/SBD_seven_angles_v1.mp4' },
     { name: '長片毛片 v1 到 v6', why: '已被第七版取代', path: 'video_1' },
-    { name: '斯圖卡螢幕錄影 4 支', why: 'Full 2:17、Engine 0:54、interior 0:49、Prime_assembly 0:26', path: 'ju-87A-Stuka/3D_video' },
+    { name: '斯圖卡螢幕錄影 4 支', why: 'Full 2:17（已上傳，見上面）、Engine 0:54、interior 0:49、Prime_assembly 0:26', path: 'ju-87A-Stuka/3D_video' },
     { name: '潮鷺螢幕錄影', why: '3:02', path: 'Original-TideHeron/V1_2026-12-25_19-42-56.mp4' }
   ],
 
-  wip: [],
+  wip: [
+    { name: 'He 111H-6 內艙', why: '接著駕駛艙往下做，還沒完成', path: 'HE-111/3D/interior_v1' }
+  ],
 
   otherHtml: [
     { name: '長片腳本對照頁 v4', why: '旁白和畫面逐句對照；v1 到 v3 在同一個資料夾', path: 'video_1/script_full_v4.html' },
@@ -558,7 +652,7 @@ const onlineCount = C.manuals.filter(m => m.latest.url || m.online).length;
 const publicCount = C.videos.filter(v => v.state === 'public').length;
 
 document.getElementById('summary').append(
-  $('span', { text: C.manuals.length + ' 份說明書，' + onlineCount + ' 份在線上' }),
+  $('span', { text: C.manuals.length + ' 份互動網頁，' + onlineCount + ' 份在線上' }),
   $('span', { text: C.videos.length + ' 支橫式長片，' + publicCount + ' 支公開' }),
   $('span', { text: '更新於 ' + C.updated }));
 document.getElementById('quick').append(...C.quick.map(q => outLink('btn', q.href, q.label)));
