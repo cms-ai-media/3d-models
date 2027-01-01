@@ -201,7 +201,7 @@ footer p{margin:0 0 4px}
    - img 只給已經公開的項目，圖放在 index-img/（640×360）。
    ============================================================ */
 const CATALOG = {
-  updated: '2026-12-31',
+  updated: '2027-01-01',
   root: 'D:\\3D_model_buildings',
 
   quick: [
@@ -324,18 +324,37 @@ const CATALOG = {
     {
       name: 'SBD-3/4 無畏式俯衝轟炸機',
       en: 'Douglas SBD-3/4 Dauntless',
-      facts: ['Merit 61801，1/18', '組裝說明書 166 步，四種塗裝', '英、中、日', '兩頁：組裝說明書和 Move 虛擬互動博物館', '博物館：九個展示點，自動導覽有英、中、日旁白，零件可以直接拖', '有質感、光影和舊化，也可以切回素模'],
+      facts: ['Merit 61801，1/18', '已定案（2027-01-01）', '組裝說明書 189 步，其中補充 24 步可以開關', '四種塗裝', '英、中、日', '兩頁：組裝說明書和 Move 虛擬互動博物館', '「拆罩看引擎」：拆下螺旋槳和整流罩，繞著引擎看', '博物館：九個展示點，自動導覽有英、中、日旁白，零件可以直接拖'],
       latest: {
-        label: 'sbd_v4',
-        date: '2026-12-30',
+        label: 'v5h（sbd_v5），定案版',
+        date: '2027-01-01',
         langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
-        path: 'SBD 18/3D/sbd_v4/SBD-3_3D_manual_v4.html'
+        path: 'SBD 18/3D/sbd_v5/SBD-3_3D_manual_v5h.html'
       },
       others: [
+        { name: 'v5 到 v5g', why: '定案前的八份，在同一個資料夾；機槍、座艙罩或槍手手臂還有穿插，不要再用', path: 'SBD 18/3D/sbd_v5' },
+        { name: 'sbd_v4', why: '前一代，166 步；沒有引擎和座艙的補充，背景是淺色', path: 'SBD 18/3D/sbd_v4/SBD-3_3D_manual_v4.html' },
         { name: 'sbd_v3', why: '平塗畫面，沒有質感；導覽沒有旁白', path: 'SBD 18/3D/sbd_v3/SBD-3_3D_manual_v3.html' },
         { name: 'sbd_v2', why: '有聲音，引擎還沒有加上管線', path: 'SBD 18/3D/sbd_v2/SBD-3_3D_manual_v2.html' },
         { name: 'sbd_v1', why: '第一版，還沒有引擎和座艙的聲音', path: 'SBD 18/3D/sbd_v1/SBD-3_3D_manual_v1.html' },
-        { name: '質感圖第二版', why: '七個起始角度加十二張近拍', path: 'SBD 18/render/v2' }
+        { name: '甲板場景圖', why: '已定案，七張，停在獨立號飛行甲板上，兩位乘員在座艙裡', path: 'SBD 18/render/scene_v1/out/trial_s3' },
+        { name: '質感圖第二版', why: '七個起始角度加十二張近拍；螺旋槳的扭轉方向是反的', path: 'SBD 18/render/v2' }
+      ]
+    },
+    {
+      name: 'He 111H-6 整架',
+      en: 'Heinkel He 111H-6 Complete Aircraft',
+      facts: ['Border BF-018，1/35', '目前最完整的一份', '608 步，十個分頁，「全機從頭組」', '五位乘員，可以一個一個藏起來', '三種塗裝：雙綠迷彩、雪地白、沙漠', '炸彈艙和兩枚魚雷可以切換', '補充步驟可以開關', '英、中、日'],
+      latest: {
+        label: 'aircraft_v3',
+        date: '2027-01-01',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'HE-111/3D/aircraft_v3/He111H-6_aircraft_loads_3D_manual_v2_full.html'
+      },
+      others: [
+        { name: 'aircraft_v3 第一版', why: '294 步，六個分頁；沒有駕駛艙到機尾的組裝步驟', path: 'HE-111/3D/aircraft_v3/He111H-6_aircraft_loads_3D_manual_v1.html' },
+        { name: 'aircraft_v2', why: '三種塗裝，沒有魚雷和天線', path: 'HE-111/3D/aircraft_v2/He111H-6_aircraft_paint_3D_manual_v4_full.html' },
+        { name: 'aircraft_v1', why: '251 步，有五位乘員，沒有塗裝', path: 'HE-111/3D/aircraft_v1/He111H-6_aircraft_crew_3D_manual_v1.html' }
       ]
     },
     {
@@ -394,6 +413,18 @@ const CATALOG = {
       others: [
         { name: '吊艙圖', why: '亮、暗兩種光線', path: 'HE-111/3D/tail_gondola_v1/render/out' }
       ]
+    },
+    {
+      name: 'He 111H-6 機翼、起落架和兩具引擎',
+      en: 'Heinkel He 111H-6 Wings, Landing Gear and Engines',
+      facts: ['Border BF-018，1/35', '主機體第四批', '225 步，三個分頁，補充步驟可以開關', '英、中、日', '「動動看」：起落架、襟翼、副翼、螺旋槳、罩板'],
+      latest: {
+        label: 'wings_gear_v1',
+        date: '2026-12-31',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'HE-111/3D/wings_gear_v1/He111H-6_wings_gear_3D_manual_v1.html'
+      },
+      others: []
     },
     {
       name: 'He 111H-6 左引擎',
@@ -494,10 +525,10 @@ const CATALOG = {
       en: 'Beyond Assembly: A 1/35 T-72M1 Model Manual in 3D—Motion and Autoloader Cutaway',
       duration: '13:29',
       facts: ['語音：英、中', '字幕：英、中、日', '標題、說明和封面：英、中、日', '忠實記錄，八個版本的成敗'],
-      state: 'scheduled',
-      on: '2027-01-01',
+      state: 'public',
       id: '3Kj99_tz0JA',
       date: '2026-12-28',
+      img: 'index-img/t72m1_long.jpg',
       files: [
         { why: '英文旁白版', path: 'Tank-T72M1/video/long_v1/rough_cut_v4_en.mp4' },
         { why: '中文旁白版，音軌也放進了同一支影片', path: 'Tank-T72M1/video/long_v1/rough_cut_v4_zh.mp4' },
@@ -581,7 +612,9 @@ const CATALOG = {
   localVideos: [
     { name: 'T-72M1 行動影片', why: '0:37，有配樂；英、中、日字卡各一支。沒有聲音的版本嵌在線上的 T-72M1 說明書裡', path: 'Tank-T72M1/render/v1/out/film' },
     { name: 'T-72M1 開砲短片', why: '0:11，左前方低角度加側面剖面，正常速度和四分之一速度各一次', path: 'Tank-T72M1/video/firing_v1/T-72M1_firing_cutaway_v1.mp4' },
-    { name: 'SBD 七個起始角度', why: '0:47，沒有聲音，每個角度讓能動的部位動一次；分開的七段在同一個資料夾', path: 'SBD 18/render/v1/out/clips_v1/SBD_seven_angles_v1.mp4' },
+    { name: 'SBD 動態畫面第 1 種', why: '0:12，飛機不動、鏡頭動；已定案', path: 'SBD 18/render/motion_v1/out/SBD_motion1_camera_v2.mp4' },
+    { name: 'SBD 動態畫面第 2 種', why: '0:33，四段：發動引擎、操縱檢查、襟翼和減速板、後座機槍', path: 'SBD 18/render/motion_v1/out/SBD_motion2_parts_v1.mp4' },
+    { name: 'SBD 七個起始角度', why: '0:47，沒有聲音，每個角度讓能動的部位動一次；螺旋槳的扭轉方向是反的', path: 'SBD 18/render/v2/out/clips_v2/SBD_seven_angles_v2.mp4' },
     { name: '長片毛片 v1 到 v6', why: '已被第七版取代', path: 'video_1' },
     { name: '斯圖卡螢幕錄影 4 支', why: 'Full 2:17（已上傳，見上面）、Engine 0:54、interior 0:49、Prime_assembly 0:26', path: 'ju-87A-Stuka/3D_video' },
     { name: '潮鷺螢幕錄影', why: '3:02', path: 'Original-TideHeron/V1_2026-12-25_19-42-56.mp4' }
