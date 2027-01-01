@@ -341,38 +341,103 @@ const CATALOG = {
     {
       name: 'He 111H-6 駕駛艙',
       en: 'Heinkel He 111H-6 Cockpit',
-      facts: ['Border BF-018，1/35', '試做版，只有駕駛艙', '67 步', '英、中、日'],
+      facts: ['Border BF-018，1/35', '98 步，補充細節 22 項可以開關', '英、中、日', '「動動看」和八張亮暗內艙圖'],
       latest: {
-        label: '駕駛艙試做 cockpit_v1',
-        date: '2026-12-29',
+        label: 'cockpit_v3',
+        date: '2026-12-31',
         langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
-        path: 'HE-111/3D/cockpit_v1/He111H-6_cockpit_3D_manual_v1.html'
+        path: 'HE-111/3D/cockpit_v3/He111H-6_cockpit_3D_manual_v3.html'
       },
-      others: []
+      others: [
+        { name: '內艙圖', why: '亮、暗兩種光線，四個角度', path: 'HE-111/3D/cockpit_v3/render/out' },
+        { name: 'cockpit_v2', why: '試驗版，85 步，補充 12 項', path: 'HE-111/3D/cockpit_v2/He111H-6_cockpit_3D_manual_v2.html' },
+        { name: 'cockpit_v1', why: '第一版，67 步，沒有補充細節', path: 'HE-111/3D/cockpit_v1/He111H-6_cockpit_3D_manual_v1.html' }
+      ]
     },
     {
       name: 'He 111H-6 機身內部',
       en: 'Heinkel He 111H-6 Fuselage Interior',
-      facts: ['Border BF-018，1/35', '試做版：機身內部、無線電艙、彈艙，接上駕駛艙', '86 步', '英、中、日'],
+      facts: ['Border BF-018，1/35', '機身內部、無線電艙、彈艙，總覽接上駕駛艙', '105 步，補充細節 15 項可以開關', '英、中、日', '「動動看」和八張亮暗內艙圖'],
       latest: {
-        label: '機身內部試做 interior_v1',
-        date: '2026-12-30',
+        label: 'interior_v2',
+        date: '2026-12-31',
         langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
-        path: 'HE-111/3D/interior_v1/He111H-6_interior_3D_manual_v1.html'
+        path: 'HE-111/3D/interior_v2/He111H-6_interior_3D_manual_v2.html'
+      },
+      others: [
+        { name: '內艙圖', why: '亮、暗兩種光線', path: 'HE-111/3D/interior_v2/render/out' },
+        { name: 'interior_v1', why: '第一版，86 步，沒有補充細節', path: 'HE-111/3D/interior_v1/He111H-6_interior_3D_manual_v1.html' }
+      ]
+    },
+    {
+      name: 'He 111H-6 機鼻、車頂和機背',
+      en: 'Heinkel He 111H-6 Nose, Canopy and Dorsal Position',
+      facts: ['Border BF-018，1/35', '主機體第一批', '77 步，補充細節 9 項可以開關', '英、中、日', '「動動看」'],
+      latest: {
+        label: 'nose_dorsal_v1',
+        date: '2026-12-31',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'HE-111/3D/nose_dorsal_v1/He111H-6_nose_dorsal_3D_manual_v1.html'
       },
       others: []
     },
     {
-      name: 'He 111H-6 引擎',
-      en: 'Heinkel He 111H-6 Engine',
-      facts: ['Border BF-018，1/35', '試做版：右引擎，補充管線可以開關', '74 步', '英、中、日'],
+      name: 'He 111H-6 吊艙和機尾',
+      en: 'Heinkel He 111H-6 Gondola and Tail',
+      facts: ['Border BF-018，1/35', '主機體第二批', '62 步，補充細節 9 項可以開關', '英、中、日', '「動動看」和八張吊艙亮暗圖'],
       latest: {
-        label: '引擎試做 engine_v3',
+        label: 'tail_gondola_v1',
         date: '2026-12-31',
         langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
-        path: 'HE-111/3D/engine_v3/He111H-6_engine_3D_manual_v3.html'
+        path: 'HE-111/3D/tail_gondola_v1/He111H-6_gondola_tail_3D_manual_v1.html'
+      },
+      others: [
+        { name: '吊艙圖', why: '亮、暗兩種光線', path: 'HE-111/3D/tail_gondola_v1/render/out' }
+      ]
+    },
+    {
+      name: 'He 111H-6 左引擎',
+      en: 'Heinkel He 111H-6 Left Engine',
+      facts: ['Border BF-018，1/35', '主機體第三批', '77 步，補充細節可以開關', '英、中、日', '「動動看」，有一段講和右引擎差在哪裡'],
+      latest: {
+        label: 'engine_left_v1',
+        date: '2026-12-31',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'HE-111/3D/engine_left_v1/He111H-6_engine_left_3D_manual_v1.html'
       },
       others: []
+    },
+    {
+      name: 'He 111H-6 右引擎',
+      en: 'Heinkel He 111H-6 Right Engine',
+      facts: ['Border BF-018，1/35', '修正版，做法和左引擎相同', '77 步，補充細節可以開關', '英、中、日'],
+      latest: {
+        label: 'engine_v4',
+        date: '2026-12-31',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'HE-111/3D/engine_v4/He111H-6_engine_3D_manual_v4.html'
+      },
+      others: [
+        { name: 'engine_v3', why: '74 步；有五處做錯，v4 已經改正', path: 'HE-111/3D/engine_v3/He111H-6_engine_3D_manual_v3.html' },
+        { name: 'engine_v2', why: '只改了補充步驟的按鈕', path: 'HE-111/3D/engine_v2/He111H-6_engine_3D_manual_v2.html' },
+        { name: 'engine_v1', why: '第一版', path: 'HE-111/3D/engine_v1/He111H-6_engine_3D_manual_v1.html' }
+      ]
+    },
+    {
+      name: 'He 111H-6 五位乘員',
+      en: 'Heinkel He 111H-6 Crew of Five',
+      facts: ['Border BF-018，1/35', '已定案', '飛行員、觀測員、無線電員、側窗槍手、機腹槍手', '25 步，一人一顆按鈕可以藏起來', '英、中、日', '人偶不是套件零件'],
+      latest: {
+        label: 'crew_v3',
+        date: '2026-12-31',
+        langs: [['English', ''], ['中文', '#zh'], ['日本語', '#ja']],
+        path: 'HE-111/3D/crew_v3/He111H-6_crew_3D_manual_v3.html'
+      },
+      others: [
+        { name: '乘員圖', why: '十二張，亮、暗兩種光線', path: 'HE-111/3D/crew_v3/render/out' },
+        { name: 'crew_v2', why: '五位，飛行員是背負式降落傘', path: 'HE-111/3D/crew_v2/He111H-6_crew_3D_manual_v2.html' },
+        { name: 'crew_v1', why: '只有飛行員', path: 'HE-111/3D/crew_v1/He111H-6_crew_3D_manual_v1.html' }
+      ]
     }
   ],
 
